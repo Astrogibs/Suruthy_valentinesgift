@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine Mission</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Ambient background -->
+  <div class="bg">
+    <div class="bgGlow g1"></div>
+    <div class="bgGlow g2"></div>
+    <div class="bgGlow g3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Global floating love across entire screen -->
+  <div class="globalLoveLayer" id="globalLoveLayer"></div>
+
+  <!-- Floating clue emoji -->
+  <div class="clueFloatLayer" id="clueFloatLayer"></div>
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="hudLeft">
+      <div class="chip">
+        <span class="chipLabel">Keys</span>
+        <span class="chipValue" id="hudKeys">0</span>
+      </div>
+      <button class="iconBtn" id="btnMute">🔊 Sound</button>
+      <button class="iconBtn" id="btnRestart">↻ Restart</button>
+    </div>
+
+    <div class="hudCenter">
+      <div class="progressWrap">
+        <div class="bar"><div class="fill" id="progressFill"></div></div>
+        <div class="cdLine">Countdown: <b id="hudCountdown">—</b></div>
+      </div>
+    </div>
+
+    <div class="hudRight">
+      <div class="chip">
+        <span class="chipLabel">Mission</span>
+        <span class="chipValue mono">VALENTINE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Gate -->
+  <div class="overlay active" id="audioGate">
+    <div class="gateCard">
+      <div class="kicker">Audio</div>
+      <h2>Turn on sound?</h2>
+      <p>Choose your song chellam hehe.</p>
+
+      <div class="songPick">
+        <button class="songBtn active" data-song="assets/1.mp3" type="button">Song 1</button>
+        <button class="songBtn" data-song="assets/2.mp3" type="button">Song 2</button>
+        <button class="songBtn" data-song="assets/3.mp3" type="button">Song 3</button>
+      </div>
+
+      <div class="row center mt2">
+        <button class="btn primary big" id="btnEnableAudio">Enable Audio ✅</button>
+      </div>
+      <div class="note muted"></div>
+    </div>
+  </div>
+
+  <!-- Key Popup -->
+  <div class="keyPopup" id="keyPopup">
+    <div class="keyCard">
+      <div class="keyEmoji" id="keyPopupEmoji">🗝️</div>
+      <div class="keyText" id="keyPopupMsg">Key unlocked!</div>
+      <div class="row center mt2">
+        <button class="btn primary big" id="btnKeyContinue">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop></audio>
+  <audio id="voicemail" preload="auto">
+    <source src="assets/voicemail.m4a" type="audio/mpeg">
+  </audio>
+
+  <!-- Optional: add this file if you have it -->
+  <audio id="scratchSfx" preload="auto" loop>
+    <source src="assets/scratch.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Stage -->
+  <div class="stage">
+
+    <!-- INTRO -->
+    <section class="scene active" id="sceneIntro">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Mission Brief</div>
+          <h1 class="h1">Valentine Mission 💘</h1>
+          <p class="sub">Games → keys → vault → one final question.</p>
+        </div>
+
+        <div class="cardBody">
+          <div class="heroGrid">
+
+            <div class="countCard countCardFx">
+              <div class="loveFloatLayer" id="countLoveLayer"></div>
+              <div class="countLabel">Countdown to Valentine’s Day</div>
+              <div class="countTime" id="heroCountdown">—</div>
+              <div class="countHint">No pressure… but also a little pressure for you I think😭</div>
+            </div>
+
+            <div class="charGrid">
+              <div class="char hasTip">
+                <div class="charImg">
+                  <img src="assets/gibby.jpg" alt="Gibby" />
+                </div>
+                <div class="charName">Gibby</div>
+                <div class="charRole">The guy with the plan 😌</div>
+                <div class="tip">I am very serious about you… and I act very goofy around you.</div>
+              </div>
+
+              <div class="char hasTip">
+                <div class="charImg">
+                  <img src="assets/kutta.jpg" alt="Kutta" />
+                </div>
+                <div class="charName">Kutta</div>
+                <div class="charRole">My main character 💅</div>
+                <div class="tip">Cute. very sweet. Loves lot of chocolates, surprises and gifts.</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="bottomRow">
+            <div class="mini">Tip: hover the characters 😌</div>
+            <button class="btn primary big" id="btnBegin">Start Mission</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL -->
+    <section class="scene" id="sceneCall">
+      <div class="card call">
+        <div class="cardHeader callTop">
+          <div class="callTime" id="callTime">—</div>
+          <div class="callDots">● ● ●</div>
+        </div>
+
+        <div class="cardBody callMid">
+          <div class="ringWrap">
+            <div class="ringPulse"></div>
+            <img class="callAvatar" id="callAvatar" src="assets/gibby.jpg" alt="caller"/>
+          </div>
+          <div class="callName" id="callName">Gibby</div>
+          <div class="callSub" id="callSub">incoming call…</div>
+
+          <div class="answerArea" id="answerArea">
+            <button class="callDecline" id="btnIgnoreCall">Ignore / Decline</button>
+
+            <div class="slider" id="answerSlider">
+              <div class="sliderHint">slide to answer</div>
+              <div class="knob" id="answerKnob">📞</div>
+            </div>
+
+            <div class="row center">
+              <button class="btn ghost" id="btnSkipToChat">Skip to chat</button>
+            </div>
+          </div>
+
+          <div class="vmBox" id="vmBox">
+            <div class="vmTitle">Voicemail</div>
+            <div class="vmText" id="vmText">Play it… it’s a little dramatic 😂</div>
+            <div class="row center mt2">
+              <button class="btn" id="btnPlayVM">Play</button>
+              <button class="btn" id="btnStopVM">Stop</button>
+              <button class="btn" id="btnReplayVM">Replay</button>
+            </div>
+            <div class="row center mt2">
+              <button class="btn primary" id="btnCallAgain">Call again</button>
+              <button class="btn ghost" id="btnSkipToChat">Go to chat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="scene" id="sceneChat">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Chat</div>
+          <h2 class="h2">Instructions 😌</h2>
+          <p class="sub">Win games → collect keys → remember the emojis.</p>
+        </div>
+
+        <div class="cardBody chatShell">
+          <div class="chatTop">
+            <img class="miniAvatarBig" src="assets/kutta.jpg" alt="Kutta" />
+            <div class="pill">Kutta</div>
+          </div>
+
+          <div class="chatBox" id="chatBox"></div>
+
+          <div class="row end">
+            <button class="btn ghost" id="btnChatGiveUp">I give up</button>
+            <button class="btn primary" id="btnChatContinue">Continue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME 1 -->
+    <section class="scene" id="sceneMemory">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Game 1</div>
+          <h2 class="h2">Photo Scramble</h2>
+          <p class="sub">Put it together. Correct tiles: <b id="puzzleCorrect">0</b>/9</p>
+        </div>
+
+        <div class="cardBody puzzleWrap">
+          <div class="puzzleHeader">
+            <div class="badge">Drag or tap swap 😌</div>
+            <div class="row">
+              <button class="btn" id="btnPuzzleShuffle">Shuffle</button>
+              <button class="btn danger" id="btnPuzzleGiveUp">Give up</button>
+            </div>
+          </div>
+          <div class="puzzleGrid" id="puzzleGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCRATCH -->
+    <section class="scene" id="sceneScratch">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Game 2</div>
+          <h2 class="h2">Scratch Letters</h2>
+          <p class="sub">Scratch all 6. (They’re special letters from Gibby.)</p>
+        </div>
+
+        <div class="cardBody">
+          <div class="scratchGrid">
+            <!-- 6 cards -->
+            <div class="scratchCard">
+              <div class="scratchHdr">Letter 1</div>
+              <div class="scratchWrap">
+                <canvas id="base1"></canvas>
+                <canvas id="top1"></canvas>
+                <div class="scratchPct" id="pct1">0%</div>
+              </div>
+            </div>
+
+            <div class="scratchCard">
+              <div class="scratchHdr">Letter 2</div>
+              <div class="scratchWrap">
+                <canvas id="base2"></canvas>
+                <canvas id="top2"></canvas>
+                <div class="scratchPct" id="pct2">0%</div>
+              </div>
+            </div>
+
+            <div class="scratchCard">
+              <div class="scratchHdr">Letter 3</div>
+              <div class="scratchWrap">
+                <canvas id="base3"></canvas>
+                <canvas id="top3"></canvas>
+                <div class="scratchPct" id="pct3">0%</div>
+              </div>
+            </div>
+
+            <div class="scratchCard">
+              <div class="scratchHdr">Letter 4</div>
+              <div class="scratchWrap">
+                <canvas id="base4"></canvas>
+                <canvas id="top4"></canvas>
+                <div class="scratchPct" id="pct4">0%</div>
+              </div>
+            </div>
+
+            <div class="scratchCard">
+              <div class="scratchHdr">Letter 5</div>
+              <div class="scratchWrap">
+                <canvas id="base5"></canvas>
+                <canvas id="top5"></canvas>
+                <div class="scratchPct" id="pct5">0%</div>
+              </div>
+            </div>
+
+            <div class="scratchCard">
+              <div class="scratchHdr">Letter 6</div>
+              <div class="scratchWrap">
+                <canvas id="base6"></canvas>
+                <canvas id="top6"></canvas>
+                <div class="scratchPct" id="pct6">0%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row end mt2">
+            <button class="btn danger" id="btnScratchGiveUp">Give up</button>
+            <button class="btn primary" id="btnScratchContinue" disabled>Continue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KBC -->
+    <section class="scene" id="sceneKBC">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Game 3</div>
+          <h2 class="h2">Quiz time 😭</h2>
+          <p class="sub">Answer 3 questions.</p>
+        </div>
+
+        <div class="cardBody">
+          <div class="kbcBox" id="kbcBox"></div>
+          <div class="row end mt2">
+            <button class="btn danger" id="btnKbcGiveUp">Give up</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMOJI ORDER -->
+    <section class="scene" id="sceneEmoji">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Game 4</div>
+          <h2 class="h2">Emoji Order</h2>
+          <p class="sub">Tap emojis to fill slots in the correct order.</p>
+        </div>
+
+        <div class="cardBody emojiGameWrap">
+          <div class="emojiSlotsBig" id="emojiSlotsBig">
+            <div class="eSlotBig" data-eslot="0">•</div>
+            <div class="eSlotBig" data-eslot="1">•</div>
+            <div class="eSlotBig" data-eslot="2">•</div>
+            <div class="eSlotBig" data-eslot="3">•</div>
+          </div>
+
+          <div class="row center" id="emojiPaletteBig" style="gap:10px; flex-wrap:wrap;"></div>
+
+          <div class="row center" style="gap:10px;">
+            <button class="btn" id="btnEmojiBackBig">Back</button>
+            <button class="btn" id="btnEmojiClearBig">Clear</button>
+            <button class="btn" id="btnEmojiHint">Hint</button>
+            <button class="btn danger" id="btnEmojiGiveUp">Give up</button>
+          </div>
+
+          <div class="status center" id="emojiMsg">Fill the slots 😌</div>
+
+          <div class="row end">
+            <button class="btn primary" id="btnEmojiContinue" disabled>Continue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VAULT -->
+    <section class="scene" id="sceneVault">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Vault</div>
+          <h2 class="h2">Match the colored keys</h2>
+          <p class="sub">Colors on slots are hidden unless you ask for a hint.</p>
+        </div>
+
+        <div class="cardBody vaultLayout">
+          <div>
+            <div class="vTitle">Key tray</div>
+            <div class="tray" id="keyTray"></div>
+
+            <div class="row mt2">
+              <button class="btn" id="btnVaultHint">Hint</button>
+              <button class="btn danger" id="btnVaultGiveUp">Give up</button>
+            </div>
+
+            <div class="status mt2" id="vaultMsg">Place all 4 keys 😌</div>
+          </div>
+
+          <div>
+            <div class="vTitle">Lock</div>
+            <div class="slots slotsHidden" id="slots">
+              <div class="slot" data-slot="pink"></div>
+              <div class="slot" data-slot="mint"></div>
+              <div class="slot" data-slot="gold"></div>
+              <div class="slot" data-slot="blue"></div>
+            </div>
+
+            <div class="inputs mt2">
+              <input class="input" id="yearCode" placeholder="Enter my birth year... shoosh its 1997 in case you forget" />
+              <button class="btn primary" id="btnVaultUnlock">Unlock</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL PROPOSAL -->
+    <section class="scene" id="sceneFinal">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Final</div>
+          <h2 class="h2">Will you be my Valentine? 😭💘</h2>
+          <p class="sub">Choose wisely…</p>
+        </div>
+
+        <div class="cardBody">
+          <!-- 1.gif (funny) -->
+          <div class="gifRow">
+            <img src="assets/1.gif" class="proposalGif" alt="funny gif" />
+          </div>
+
+          <!-- Fixed YES, moving NO (no layout jump) -->
+          <div class="finalArena" id="finalBox">
+            <button class="btn primary big yesFixed" id="btnYes">YES ✅</button>
+            <button class="btn danger big noMover" id="btnNo">NO ❌</button>
+          </div>
+
+          <div class="status center" id="finalMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="scene" id="sceneLetter">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Letter</div>
+          <h2 class="h2">Open it 💌</h2>
+          <p class="sub">Click “Open” kutta; it's my letter for you.</p>
+        </div>
+
+        <div class="cardBody letterLayout">
+          <div class="letterPreview">
+            <img src="assets/letter.jpg" class="letterImg" alt="Letter" />
+          </div>
+
+          <div class="letterActions">
+            <button class="btn primary big" id="btnOpenLetter">Open</button>
+            <button class="btn ghost big" id="btnLetterContinue" disabled>Continue</button>
+          </div>
+
+          <div class="paperWrap" id="paperWrap">
+            <div class="paper parchment">
+              <div class="paperTitle">To Kutta 💘</div>
+              <div class="paperText" id="letterText"></div>
+              <div class="paperFooter"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN + GIFTS -->
+    <section class="scene" id="sceneLocation">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Pick</div>
+          <h2 class="h2">Pick the plan + gifts</h2>
+          <p class="sub">Choose a plan, then add as many gifts as you want kutta.</p>
+        </div>
+
+        <div class="cardBody">
+          <div class="selectWrap">
+            <div class="selectCol">
+              <div class="selectTitle">Plan</div>
+              <div class="locGrid" id="locGrid"></div>
+            </div>
+
+            <div class="selectCol">
+              <div class="selectTitle">Gifts</div>
+              <div class="giftGrid" id="giftGrid"></div>
+
+              <div class="basketBar mt2">
+                <div>
+                  <div class="basketTitle">Basket</div>
+                  <div class="basketText" id="basketText">—</div>
+                </div>
+                <button class="btn primary" id="btnFinish" disabled>Continue</button>
+              </div>
+
+              <div class="status" id="locMsg">Pick a plan + gifts 💐</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TORONTO DINNER PICKS -->
+    <section class="scene" id="sceneToronto">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Toronto</div>
+          <h2 class="h2">Pick a dinner spot</h2>
+          <p class="sub">Menu + Directions links included.</p>
+        </div>
+
+        <div class="cardBody">
+          <div class="basketBar">
+            <div>
+              <div class="basketTitle">Chosen</div>
+              <div class="basketText" id="dinnerPickText">Nothing selected yet</div>
+            </div>
+            <button class="btn primary" id="btnDinnerContinue" disabled>Continue</button>
+          </div>
+
+          <div class="dinnerGrid mt2" id="dinnerGrid"></div>
+          <div class="status" id="dinnerMsg">Pick one place 😌</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- END -->
+    <section class="scene" id="sceneEnd">
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">Done</div>
+          <h2 class="h2">Final message</h2>
+          <p class="sub">Everything saved 😌</p>
+        </div>
+
+        <div class="cardBody endBody">
+          <img src="assets/2.gif" class="endGif" alt="ending gif" />
+          <pre class="endMsg" id="endMsg"></pre>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Operation Valentine — Final Director’s Cut</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --pink:#ff4d6d;
+  --bg1:#0f2027;
+  --bg2:#203a43;
+  --glass:rgba(0,0,0,.65);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;height:100vh;overflow:hidden;
+  font-family:system-ui,Segoe UI,Arial;
+  background:radial-gradient(circle at top,var(--bg2),var(--bg1));
+  color:white;
+}
+
+/* HUD */
+.hud{
+  position:fixed;top:12px;right:16px;
+  background:rgba(0,0,0,.45);
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:.9rem;
+  z-index:99;
+}
+.hud span{color:#ffb3c1}
+
+/* scenes */
+.scene{
+  position:absolute;inset:0;
+  display:flex;justify-content:center;align-items:center;
+  opacity:0;transform:scale(.96);
+  transition:.8s;
+  pointer-events:none;
+}
+.scene.active{
+  opacity:1;transform:scale(1);
+  pointer-events:auto;
+}
+
+.card{
+  background:var(--glass);
+  padding:34px;
+  border-radius:26px;
+  width:min(92%,640px);
+  text-align:center;
+  box-shadow:0 40px 100px rgba(0,0,0,.7);
+}
+
+h1{color:var(--pink)}
+p{line-height:1.65}
+
+button{
+  border:none;padding:12px 26px;
+  border-radius:999px;
+  cursor:pointer;
+  font-size:1rem;
+}
+.primary{
+  background:linear-gradient(45deg,#ff4d6d,#ff8fab);
+  color:white;
+}
+
+.buttons{
+  display:flex;gap:12px;
+  justify-content:center;
+  margin-top:20px;
+}
+
+/* avatar */
+.avatar{
+  width:120px;height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid var(--pink);
+  margin-bottom:12px;
+}
+
+/* chat */
+.chat{
+  background:rgba(0,0,0,.45);
+  border-radius:18px;
+  padding:16px;
+  text-align:left;
+  max-height:240px;
+  overflow:auto;
+}
+.msg{margin:12px 0}
+
+/* hearts game */
+.heart{
+  position:fixed;
+  font-size:22px;
+  cursor:pointer;
+  animation:floatUp 6s linear forwards;
+}
+@keyframes floatUp{
+  to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hud">❤️ Hearts: <span id="heartCount">0</span></div>
+
+<!-- SCENE 1 -->
+<section class="scene active" id="s1">
+  <div class="card">
+    <h1>This February</h1>
+    <p id="intro"></p>
+    <div class="buttons">
+      <button class="primary" onclick="go(2)">Continue</button>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 2 -->
+<section class="scene" id="s2">
+  <div class="card">
+    <img src="gibby.jpg" class="avatar" alt="Gibby">
+    <h1>Incoming Call</h1>
+    <p>Gibby is calling…</p>
+    <div class="buttons">
+      <button class="primary" onclick="go(3)">Answer</button>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 3 -->
+<section class="scene" id="s3">
+  <div class="card">
+    <h1>Conversation</h1>
+    <div class="chat" id="chat"></div>
+    <div class="buttons">
+      <button class="primary" id="nextBtn" style="display:none" onclick="go(4)">Continue</button>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 4 -->
+<section class="scene" id="s4">
+  <div class="card">
+    <h1>One Last Question</h1>
+    <p>Will you be my Valentine?</p>
+    <div class="buttons">
+      <button class="primary" onclick="end()">YES 💖</button>
+    </div>
+  </div>
+</section>
+
+<!-- END -->
+<section class="scene" id="end">
+  <div class="card">
+    <h1 id="endTitle"></h1>
+    <p id="endText"></p>
+    <p style="opacity:.7">— Gibby ❤️</p>
+  </div>
+</section>
+
+<script>
+/* ===== INTRO ===== */
+const introText="Love isn’t loud. It shows up quietly.";
+let i=0;
+(function type(){
+  if(i<introText.length){
+    intro.textContent+=introText[i++];
+    setTimeout(type,45);
+  }
+})();
+
+/* ===== CHAT ===== */
+const lines=[
+  "Hey…",
+  "I didn’t want this to be flashy.",
+  "I wanted it to feel real.",
+  "Because you matter to me."
+];
+let ci=0;
+function chatFlow(){
+  if(ci<lines.length){
+    const m=document.createElement('div');
+    m.className="msg";
+    m.textContent=lines[ci++];
+    chat.appendChild(m);
+    chat.scrollTop=chat.scrollHeight;
+    setTimeout(chatFlow,900);
+  }else nextBtn.style.display="inline-block";
+}
+setTimeout(chatFlow,700);
+
+/* ===== NAV ===== */
+function go(n){
+  document.querySelector('.scene.active').classList.remove('active');
+  document.getElementById('s'+n).classList.add('active');
+}
+
+/* ===== HEART GAME ===== */
+let hearts=0;
+function spawnHeart(){
+  const h=document.createElement('div');
+  h.className="heart";
+  h.textContent="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.bottom="-20px";
+  h.onclick=()=>{
+    hearts++;
+    heartCount.textContent=hearts;
+    h.remove();
+  };
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(spawnHeart,2500);
+
+/* ===== ENDING ===== */
+function end(){
+  go('end');
+  if(hearts>=5){
+    endTitle.textContent="🌟 You Noticed Everything";
+    endText.textContent="You saw the little things. That’s why this works.";
+  }else{
+    endTitle.textContent="💍 It’s a Date";
+    endText.textContent="Dinner. Movie. Just us?";
+  }
+}
+</script>
+
+</body>
+</html>
